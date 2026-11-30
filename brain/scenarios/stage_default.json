@@ -1,0 +1,20 @@
+{
+  "name": "stage_default",
+  "scenario": "scenarios/fair_small.json",
+  "scale": 24,
+  "origin": [0, 0],
+  "y": 64,
+  "entity": "villager",
+  "label_dy": 3,
+  "chat_per_tick": 3,
+  "board_place": "izumrudsk",
+  "board_max_lines": 6,
+  "place_titles": {
+    "izumrudsk": "Изумрудск",
+    "zernovka": "Зерновка",
+    "lesnoe": "Лесное",
+    "rudnik": "Рудник",
+    "polye": "Поле"
+  },
+  "road_waypoints": {}
+}

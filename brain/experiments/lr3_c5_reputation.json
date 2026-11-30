@@ -1,0 +1,17 @@
+{
+ "name": "lr3_c5_reputation",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "save_traces": 0,
+ "grid": {
+  "conflict.opportunists": [0.0, 0.17, 0.33, 0.5],
+  "conflict.reputation.mode": ["off", "central", "gossip"],
+  "conflict.reputation.use": ["access", "price"]
+ },
+ "fixed": {
+  "conflict.profile": "before",
+  "conflict.opportunism.phi": 1.2,
+  "days": 8
+ }
+}

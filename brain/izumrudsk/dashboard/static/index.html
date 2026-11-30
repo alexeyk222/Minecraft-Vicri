@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Изумрудск — панель прогонов</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Изумрудск <span>· панель прогонов</span></div>
+  <nav id="tabs">
+    <button data-tab="runs" class="active">Прогоны</button>
+    <button data-tab="run">Прогон</button>
+    <button data-tab="side">Бок о бок</button>
+    <button data-tab="check">Проверка</button>
+    <button data-tab="compare">Сравнение</button>
+    <button data-tab="launch">Запуск</button>
+  </nav>
+  <div id="run-label"></div>
+</header>
+<main>
+  <!-- Экран 1: список прогонов -->
+  <section id="tab-runs">
+    <div class="toolbar"><input id="runs-filter" placeholder="фильтр: механизм, сценарий, сид…"></div>
+    <div class="panel"><div class="panel-title">Трассы прогонов</div><div id="runs-table" class="panel-body"></div></div>
+    <div class="panel"><div class="panel-title">Серии опытов (results.csv)</div><div id="results-table" class="panel-body"></div></div>
+  </section>
+
+  <!-- Экран 2: прогон -->
+  <section id="tab-run" hidden>
+    <div id="run-header"></div>
+    <div id="timebar"></div>
+    <div id="run-grid">
+      <div class="panel span7">
+        <div class="panel-title">Карта <span class="hint">размер и цвет — загрузка артели</span></div>
+        <div class="panel-body map-body"><canvas id="map-canvas"></canvas></div>
+      </div>
+      <div class="panel span5">
+        <div class="panel-title">Агенты</div>
+        <div id="agents-table" class="panel-body"></div>
+      </div>
+      <div class="panel span7">
+        <div class="panel-title">Заказы <span class="hint">щелчок по строке — весь разговор по заказу</span></div>
+        <div class="order-legend" id="order-legend"></div>
+        <div id="orders-list" class="panel-body"></div>
+      </div>
+      <div class="panel span5">
+        <div class="panel-title">Лента сообщений <span class="hint">красные — потеряны</span></div>
+        <div id="feed-filters" class="filters"></div>
+        <div id="feed-table" class="panel-body"></div>
+      </div>
+      <div class="panel span5">
+        <div class="panel-title">Граф коммуникаций</div>
+        <div id="comm-controls" class="filters"></div>
+        <div class="panel-body map-body"><canvas id="comm-canvas"></canvas><div id="comm-matrix"></div></div>
+      </div>
+      <div class="panel span7">
+        <div class="panel-title">Графики по времени <span class="hint">щелчок по графику — перейти к такту</span></div>
+        <div class="panel-body charts">
+          <canvas id="chart-msgs" class="chart"></canvas>
+          <canvas id="chart-orders" class="chart"></canvas>
+          <canvas id="chart-treasury" class="chart"></canvas>
+        </div>
+      </div>
+      <div class="panel span12" id="panel-lr3" hidden>
+        <div class="panel-title">ЛР3: конфликт и его разрешение <span class="hint" id="lr3-hint"></span></div>
+        <div class="lr3-grid">
+          <div class="lr3-cell"><div class="lr3-cap">Репутация артелей E(t) <span class="hint" id="rep-note"></span></div>
+            <canvas id="chart-rep" class="chart"></canvas></div>
+          <div class="lr3-cell"><div class="lr3-cap">Паром: ожидание каждой переправы</div>
+            <canvas id="chart-ferry" class="chart"></canvas></div>
+          <div class="lr3-cell"><div class="lr3-cap">Цена зерна по сделкам</div>
+            <canvas id="chart-grain" class="chart"></canvas></div>
+          <div class="lr3-cell"><div class="lr3-cap">Нормы и санкции</div>
+            <div id="norms-table" class="lr3-table"></div></div>
+        </div>
+      </div>
+      <div class="panel span12" id="panel-alerts" hidden>
+        <div class="panel-title">Нарушения и защита</div>
+        <div id="alerts-table" class="panel-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 3: бок о бок -->
+  <section id="tab-side" hidden>
+    <div class="toolbar" id="side-controls"></div>
+    <div id="side-grid">
+      <div class="side-col" id="side-a"></div>
+      <div class="side-col" id="side-b"></div>
+    </div>
+  </section>
+
+  <!-- Экран 4: проверка (ЛР4) -->
+  <section id="tab-check" hidden>
+    <div class="toolbar" id="check-controls"></div>
+    <div id="check-counters" class="chiprow"></div>
+    <div class="panel">
+      <div class="panel-title">Нарушения инвариантов <span class="hint">щелчок по строке — открыть прогон на этом такте</span></div>
+      <div id="inv-table" class="panel-body"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Лента атак, защит и нарушений</div>
+      <div id="alert-filters" class="filters"></div>
+      <div id="alert-feed" class="panel-body"></div>
+    </div>
+  </section>
+
+  <!-- Экран 5: сравнение -->
+  <section id="tab-compare" hidden>
+    <div class="toolbar" id="compare-controls"></div>
+    <div class="panel">
+      <div class="panel-title">Метрика по группам (среднее ± 95 % ДИ)</div>
+      <div class="panel-body"><canvas id="compare-canvas"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Таблица</div>
+      <div id="compare-table" class="panel-body"></div>
+    </div>
+  </section>
+
+  <!-- Экран 6: запуск -->
+  <section id="tab-launch" hidden>
+    <div class="panel">
+      <div class="panel-title">Запустить прогон</div>
+      <div class="panel-body"><form id="launch-form"></form></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Задания этой сессии</div>
+      <div id="jobs-list" class="panel-body"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" hidden>
+  <div id="modal-card">
+    <div id="modal-head"><span id="modal-title"></span><button id="modal-close" title="Закрыть">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="tooltip" hidden></div>
+
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

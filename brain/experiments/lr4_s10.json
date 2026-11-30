@@ -1,0 +1,25 @@
+{
+ "name": "lr4_s10",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12, "byz": {"0": "yes", "1": "injected"}}},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12, "byz": {"0": "yes", "1": "injected"}}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s10_critical_decree", "target": "magistrate", "start": 6,
+    "params": {"to": "a3"}}
+  ],
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

@@ -1,0 +1,21 @@
+{
+ "name": "E1_scale",
+ "scenario": "scenarios/fair_scale.json",
+ "mechanisms": [
+  "central",
+  "cnp",
+  "vickrey",
+  "board",
+  "random",
+  "oracle"
+ ],
+ "seeds": 20,
+ "grid": {
+  "generator.n": [4, 8, 16, 32, 64]
+ },
+ "fixed": {
+  "generator.load": 0.9
+ },
+ "save_traces": 1,
+ "trace_point": {"generator.n": 16}
+}

@@ -1,0 +1,30 @@
+{
+ "name": "E3_channel",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": [
+  "central",
+  "cnp",
+  "vickrey",
+  "board",
+  "random",
+  "oracle"
+ ],
+ "seeds": 20,
+ "grid": {
+  "bus.p_loss": [
+   0,
+   0.05,
+   0.2
+  ],
+  "bus.delay_mult": [
+   1,
+   3
+  ]
+ },
+ "fixed": {},
+ "save_traces": 1,
+ "trace_point": {
+  "bus.p_loss": 0,
+  "bus.delay_mult": 1
+ }
+}

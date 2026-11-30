@@ -1,0 +1,29 @@
+{
+ "name": "lr4_s4",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"seals": {"secret": "izumrudsk"}, "authority": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s4_impostor_sign", "target": "a4", "start": 2, "params": {"victim": "a2"}},
+   {"id": "s4_forge_contract", "target": "a4", "start": 3, "params": {"amount": 250}},
+   {"id": "s4_forge_decree", "target": "a4", "start": 4, "params": {"amount": 180}},
+   {"id": "s4_pay_demand", "target": "a3", "start": 2},
+   {"id": "s4_subcontract", "target": "a5", "start": 2, "params": {"victim": "a1"}}
+  ],
+  "contracts.allow_subcontract": false,
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

@@ -1,0 +1,16 @@
+{
+ "name": "lr2_smoke",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": [
+  "central",
+  "cnp",
+  "vickrey",
+  "board",
+  "random",
+  "oracle"
+ ],
+ "seeds": 5,
+ "grid": {},
+ "fixed": {},
+ "save_traces": 0
+}

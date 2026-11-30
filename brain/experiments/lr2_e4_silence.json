@@ -1,0 +1,31 @@
+{
+ "name": "E4_silence",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": [
+  "central",
+  "cnp",
+  "vickrey",
+  "board",
+  "random",
+  "oracle"
+ ],
+ "seeds": 20,
+ "grid": {
+  "magistrate.silent": [
+   null,
+   [
+    24,
+    36
+   ],
+   [
+    24,
+    48
+   ]
+  ]
+ },
+ "fixed": {},
+ "save_traces": 1,
+ "trace_point": {
+  "magistrate.silent": null
+ }
+}

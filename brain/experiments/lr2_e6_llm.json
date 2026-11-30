@@ -1,0 +1,24 @@
+{
+ "name": "E6_llm",
+ "scenario": "scenarios/fair_scale.json",
+ "mechanisms": [
+  "cnp",
+  "vickrey"
+ ],
+ "seeds": 5,
+ "grid": {
+  "strategies.llm_share": [
+   0,
+   0.25,
+   0.5
+  ]
+ },
+ "fixed": {
+  "generator.n": 12,
+  "days": 1
+ },
+ "save_traces": 1,
+ "trace_point": {
+  "strategies.llm_share": 0.5
+ }
+}

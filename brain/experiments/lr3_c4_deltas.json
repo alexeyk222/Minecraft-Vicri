@@ -1,0 +1,17 @@
+{
+ "name": "lr3_c4_deltas",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "save_traces": 0,
+ "grid": {
+  "conflict.negotiation.delta_buyer": [0.6, 0.8, 0.9, 0.95],
+  "conflict.negotiation.delta_seller": [0.6, 0.8, 0.9, 0.95]
+ },
+ "fixed": {
+  "conflict.negotiation.enabled": true,
+  "conflict.negotiation.party": 20,
+  "villages.stock0": 150,
+  "villages.cap": 300
+ }
+}

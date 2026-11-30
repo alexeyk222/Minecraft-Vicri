@@ -1,0 +1,33 @@
+{
+ "name": "lr4_s9",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["central"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"degradation": {"magistrate_silence": 12}},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true,
+    "degradation": {"magistrate_silence": 12},
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {
+    "id": "s9_magistrate_down",
+    "target": "magistrate",
+    "start": 24,
+    "end": 48
+   }
+  ],
+  "invariants": {
+   "check": true
+  }
+ },
+ "baseline_of": {
+  "attacks": []
+ }
+}

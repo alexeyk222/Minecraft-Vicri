@@ -1,0 +1,27 @@
+{
+ "name": "E2_load",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": [
+  "central",
+  "cnp",
+  "vickrey",
+  "board",
+  "random",
+  "oracle"
+ ],
+ "seeds": 20,
+ "grid": {
+  "orders.lambda_mult": [
+   0.5,
+   1,
+   1.5,
+   2,
+   3
+  ]
+ },
+ "fixed": {},
+ "save_traces": 1,
+ "trace_point": {
+  "orders.lambda_mult": 1
+ }
+}

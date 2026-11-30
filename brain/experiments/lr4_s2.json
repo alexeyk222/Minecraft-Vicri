@@ -1,0 +1,30 @@
+{
+ "name": "lr4_s2",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"checkpoints": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ],
+  "conflict.reputation.mode": ["off", "central"]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s2_lurker", "target": "a3", "start": 6,
+    "params": {"price_factor": 0.85, "hoard_good": "grain", "hoard_qty": 999,
+               "hoard_village": "zernovka"}}
+  ],
+  "villages": {"harvest": 4, "cap": 300, "stock0": 150, "raw_price": 1,
+               "per_village": {"polye": {"stock0": 0, "harvest": 0, "cap": 40},
+                               "zernovka": {"stock0": 40, "harvest": 3, "cap": 200}}},
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

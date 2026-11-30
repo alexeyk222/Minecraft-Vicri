@@ -1,0 +1,17 @@
+{
+ "name": "lr3_c4_strategies",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "save_traces": 0,
+ "grid": {
+  "conflict.negotiation.strategy_buyer": ["equilibrium", "stubborn", "conceding"],
+  "conflict.negotiation.strategy_seller": ["equilibrium", "stubborn", "conceding"]
+ },
+ "fixed": {
+  "conflict.negotiation.enabled": true,
+  "conflict.negotiation.party": 20,
+  "villages.stock0": 150,
+  "villages.cap": 300
+ }
+}

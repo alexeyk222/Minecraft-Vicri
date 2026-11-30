@@ -1,0 +1,11 @@
+{
+ "name": "lr3_c2_scarcity",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp", "oracle"],
+ "seeds": 20,
+ "save_traces": 0,
+ "grid": {
+  "conflict.scarcity": [1.0, 0.8, 0.6, 0.5, 0.4, 0.3],
+  "conflict.profile": ["before", "all"]
+ }
+}

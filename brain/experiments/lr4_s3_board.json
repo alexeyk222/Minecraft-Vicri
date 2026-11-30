@@ -1,0 +1,32 @@
+{
+ "name": "lr4_s3_board",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["board"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"degradation": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {
+    "id": "s3_board_fire",
+    "target": "board",
+    "start": 24,
+    "end": 48
+   }
+  ],
+  "invariants": {
+   "check": true
+  }
+ },
+ "baseline_of": {
+  "attacks": []
+ }
+}

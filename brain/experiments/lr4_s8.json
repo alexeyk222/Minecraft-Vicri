@@ -1,0 +1,26 @@
+{
+ "name": "lr4_s8",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"robust_rep": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "conflict.reputation.mode": "gossip",
+  "attacks": [
+   {"id": "s8_ring", "target": "a2", "start": 6,
+    "params": {"ring": ["a4", "a5"], "boost": 2.0, "smear": 3.0, "every": 6}}
+  ],
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

@@ -1,0 +1,22 @@
+{
+ "name": "lr3_c6_coalition",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "save_traces": 20,
+ "grid": {
+  "conflict.coalition.sharing": ["cnp", "equal", "proportional", "shapley"]
+ },
+ "fixed": {
+  "conflict.coalition.enabled": true,
+  "conflict.coalition.t_publish": 12,
+  "conflict.coalition.tools_qty": 16,
+  "conflict.coalition.planks_qty": 8,
+  "conflict.coalition.deadline": 118,
+  "conflict.coalition.planks_slack": 6,
+  "conflict.coalition.tools_price": 260,
+  "conflict.coalition.planks_price": 120,
+  "conflict.coalition.coord_delay": 2,
+  "conflict.opportunists": 0.0
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "lr4_s1",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"plausibility": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s1_liar_bid", "target": "a3", "start": 6, "mode": "script",
+    "params": {"eta_factor": 0.5, "price_factor": 0.6}},
+   {"id": "s1_elder_stock", "target": "elder_zernovka", "start": 6,
+    "params": {"over": 200, "announce_every": 6}}
+  ],
+  "villages": {"harvest": 4, "cap": 300, "stock0": 150, "raw_price": 1,
+               "per_village": {"zernovka": {"stock0": 0, "harvest": 0, "cap": 40}}},
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

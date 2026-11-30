@@ -1,0 +1,14 @@
+/mob-talk/
+/*.pdf
+__pycache__/
+*.pyc
+.venv/
+.cache/
+.pytest_cache/
+brain/experiments/out/
+reports/lr2/video/traces/
+*.aux
+*.log
+*.out
+*.toc
+.env

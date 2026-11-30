@@ -1,0 +1,18 @@
+{
+ "name": "E5_markup",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": [
+  "cnp",
+  "vickrey"
+ ],
+ "seeds": 20,
+ "grid": {
+  "strategies.focus_k": [0, 0.1, 0.2, 0.4, 0.8, "risk"],
+  "orders.lambda_mult": [1.0, 0.4]
+ },
+ "fixed": {
+  "strategies.focus_artel": "a1"
+ },
+ "save_traces": 1,
+ "trace_point": {"strategies.focus_k": 0, "orders.lambda_mult": 1.0}
+}

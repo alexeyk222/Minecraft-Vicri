@@ -1,0 +1,21 @@
+{
+ "name": "lr4_s10_boundary",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 5,
+ "grid": {
+  "defenses": [
+   {"quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12, "byz": {"1": "yes", "4": "yes"}}},
+   {"quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12, "byz": {"0": "greedy", "1": "yes"}}},
+   {"quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12, "byz": {"0": "greedy", "1": "yes", "4": "yes"}}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s10_critical_decree", "target": "magistrate", "start": 6,
+    "params": {"to": "a3", "amount": 50}}
+  ],
+  "invariants": {"check": true}
+ },
+ "save_traces": 0
+}

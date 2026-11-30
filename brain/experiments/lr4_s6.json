@@ -1,0 +1,26 @@
+{
+ "name": "lr4_s6",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"decrees": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "attacks": [
+   {"id": "s6_double_decree", "target": "magistrate", "start": 6, "params": {"victim": "a1", "gap": 2, "valid": 72}},
+   {"id": "s6_guild_decree", "target": "a1", "start": 6, "params": {"product": "bread", "gap": 2, "valid": 72}},
+   {"id": "s6_reorder_decree", "target": "magistrate", "start": 6, "params": {"product": "planks", "gap": 1, "valid": 72}}
+  ],
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

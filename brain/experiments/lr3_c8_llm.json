@@ -1,0 +1,157 @@
+{
+ "name": "lr3_c8_llm",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": [
+  "cnp"
+ ],
+ "seeds": 5,
+ "save_traces": 1,
+ "grid": {
+  "conflict.negotiation": [
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.6,
+    "delta_seller": 0.6,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.8,
+    "delta_seller": 0.8,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.95,
+    "delta_seller": 0.95,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.6,
+    "delta_seller": 0.6,
+    "strategy_buyer": "llm",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.8,
+    "delta_seller": 0.8,
+    "strategy_buyer": "llm",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.95,
+    "delta_seller": 0.95,
+    "strategy_buyer": "llm",
+    "strategy_seller": "equilibrium",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.6,
+    "delta_seller": 0.6,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.8,
+    "delta_seller": 0.8,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.95,
+    "delta_seller": 0.95,
+    "strategy_buyer": "equilibrium",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.6,
+    "delta_seller": 0.6,
+    "strategy_buyer": "llm",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.8,
+    "delta_seller": 0.8,
+    "strategy_buyer": "llm",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.95,
+    "delta_seller": 0.95,
+    "strategy_buyer": "llm",
+    "strategy_seller": "llm",
+    "strategy_merchant": "equilibrium"
+   },
+   {
+    "enabled": true,
+    "K": 3,
+    "party": 20,
+    "delta_buyer": 0.8,
+    "delta_seller": 0.8,
+    "strategy_buyer": "llm",
+    "strategy_seller": "stubborn",
+    "strategy_merchant": "equilibrium"
+   }
+  ]
+ },
+ "fixed": {
+  "days": 2,
+  "drain": 40,
+  "conflict.merchants": 0,
+  "conflict.garrison.enabled": false,
+  "conflict.opportunists": 0.0,
+  "villages.stock0": 150,
+  "villages.cap": 300,
+  "orders.products": {
+   "bread": 0.25,
+   "planks": 0.375,
+   "tools": 0.375
+  }
+ }
+}

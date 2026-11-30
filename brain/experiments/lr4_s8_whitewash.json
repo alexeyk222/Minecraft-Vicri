@@ -1,0 +1,27 @@
+{
+ "name": "lr4_s8_whitewash",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"robust_rep": true},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "conflict.reputation.mode": "central",
+  "days": 4,
+  "attacks": [
+   {"id": "s8_whitewash", "target": "a2", "start": 6,
+    "params": {"as": "w1", "price_factor": 0.9, "max_rewrites": 3}}
+  ],
+  "invariants": {"check": true}
+ },
+ "baseline_of": {"attacks": []},
+ "save_traces": 0
+}

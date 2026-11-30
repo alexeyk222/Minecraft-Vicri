@@ -1,0 +1,17 @@
+{
+ "name": "lr3_c3_division",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "save_traces": 0,
+ "grid": {
+  "conflict.arbitration.division": ["fcfs", "proportional", "priority", "nash", "auction"]
+ },
+ "fixed": {
+  "conflict.arbitration.enabled": true,
+  "conflict.arbitration.window": 24,
+  "conflict.scarcity": 0.3,
+  "villages.stock0": 12,
+  "villages.cap": 30
+ }
+}

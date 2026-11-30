@@ -1,0 +1,28 @@
+{
+ "name": "lr4_cost",
+ "scenario": "scenarios/fair_small.json",
+ "mechanisms": ["cnp"],
+ "seeds": 20,
+ "grid": {
+  "defenses": [
+   {},
+   {"seals": {"secret": "izumrudsk"}},
+   {"authority": true},
+   {"plausibility": true},
+   {"checkpoints": true},
+   {"delegation": {"max_hops": 2}},
+   {"decrees": true},
+   {"robust_rep": true},
+   {"degradation": true},
+   {"quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}},
+   {"seals": {"secret": "izumrudsk"}, "authority": true, "plausibility": true,
+    "checkpoints": true, "delegation": {"max_hops": 2}, "decrees": true,
+    "robust_rep": true, "degradation": true,
+    "quorum": {"f": 2, "pay_limit": 200, "round_timeout": 12}}
+  ]
+ },
+ "fixed": {
+  "invariants": {"check": true}
+ },
+ "save_traces": 0
+}

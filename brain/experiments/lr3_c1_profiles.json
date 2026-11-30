@@ -1,0 +1,10 @@
+{
+ "name": "lr3_c1_profiles",
+ "scenario": "scenarios/famine.json",
+ "mechanisms": ["cnp", "oracle"],
+ "seeds": 20,
+ "save_traces": 1,
+ "grid": {
+  "conflict.profile": ["before", "negotiation", "priority", "arbitration", "norms", "reputation", "all"]
+ }
+}
