@@ -61,4 +61,4 @@ uv run python -m izumrudsk.experiments.findings --results ../reports/lr2/data/E5
 | `lr2_e5_markup.json` | ставка фокусной артели: 0/0.1/0.2/0.4/0.8/`risk` × λ 1.0/0.4 | cnp, vickrey | 20 |
 | `lr2_e6_llm.json` | доля LLM-артелей 0/3/6 из 12 | cnp, vickrey | 5 |
 
-Выводы по сериям — в отчёте `report.pdf`; данные сверяются с `reports/lr2/data/*.csv`.
+Выводы по сериям — в отчёте `Андреев_lab_2.pdf`; данные сверяются с `reports/lr2/data/*.csv`.
